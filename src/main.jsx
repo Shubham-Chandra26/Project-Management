@@ -3,12 +3,13 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import AuthProvider from './Context/AuthProvider.jsx'
-
-localStorage.clear();
 import { setLocalStorage } from './utils/localStorage'
 
-// populate storage with default lists so `getLocalStorage` returns something
-setLocalStorage()
+// populate storage with default lists on first load if needed
+const employees = localStorage.getItem("employees")
+if (!employees) {
+  setLocalStorage()
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -6,19 +6,23 @@ export const AuthContext = createContext()
 
 const AuthProvider = ({children}) => {
 
-  const [userdata, setUserdata] = useState(null)
+  const [userdata, setUserDataState] = useState(null)
 
   useEffect(() => {
-    // ensure storage has baseline data when provider mounts
-    setLocalStorage()
-    const {employees, admins} = getLocalStorage()
-    console.log('AuthProvider loaded data', { employees, admins })
-    setUserdata({employees, admins})
+    // Load data from localStorage on mount
+    const {employees} = getLocalStorage()
+    setUserDataState(employees)
   }, [])
+
+  // Custom setter that updates both state and localStorage
+  const setUserData = (newData) => {
+    setUserDataState(newData)
+    localStorage.setItem('employees', JSON.stringify(newData))
+  }
   
   return (
     <div>
-      <AuthContext.Provider value={userdata}>
+      <AuthContext.Provider value={[userdata, setUserData]}>
         {children}
       </AuthContext.Provider>
     </div>
