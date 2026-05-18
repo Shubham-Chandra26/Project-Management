@@ -1,68 +1,30 @@
 import React from 'react'
+import AcceptedTask from './AcceptedTask'
+import NewTask from './NewTask'
+import CompletedTask from './CompletedTask'
+import FailedTask from './FailedTask'
 
-const TaskList = () => {
+const TaskList = ({data}) => {
+  
   return (
     <div id='tasklist' className='h-[55%] overflow-x-auto flex items-center justify-start gap-5 flex-nowrap mt-10'>
-        <div className='flex-shrink-0 h-[350px] w-[350px] p-5 bg-blue-400 rounded-xl'>
-            <div className='flex justify-between items-center'>
-                <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>High</h3>
-                <h4 className='text-sm'>20 feb 2026</h4>
-            </div>
-            <h2 className='mt-5 text-2xl font-semibold'>Create a new project</h2>
-            <p className='text-sm mt-2'>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est rerum mollitia praesentium expedita fugiat nostrum aut soluta voluptatum tempore molestiae.
-            </p>
-        </div>
-        <div className='flex-shrink-0 h-[350px] w-[350px] p-5 bg-yellow-400 rounded-xl'>
-            <div className='flex justify-between items-center'>
-                <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>High</h3>
-                <h4 className='text-sm'>20 feb 2026</h4>
-            </div>
-            <h2 className='mt-5 text-2xl font-semibold'>Create a new project</h2>
-            <p className='text-sm mt-2'>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est rerum mollitia praesentium expedita fugiat nostrum aut soluta voluptatum tempore molestiae.
-            </p>
-        </div>
-        <div className='flex-shrink-0 h-[350px] w-[350px] p-5 bg-red-400 rounded-xl'>
-            <div className='flex justify-between items-center'>
-                <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>High</h3>
-                <h4 className='text-sm'>20 feb 2026</h4>
-            </div>
-            <h2 className='mt-5 text-2xl font-semibold'>Create a new project</h2>
-            <p className='text-sm mt-2'>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est rerum mollitia praesentium expedita fugiat nostrum aut soluta voluptatum tempore molestiae.
-            </p>
-        </div>
-        <div className='flex-shrink-0 h-[350px] w-[350px] p-5 bg-green-400 rounded-xl'>
-            <div className='flex justify-between items-center'>
-                <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>High</h3>
-                <h4 className='text-sm'>20 feb 2026</h4>
-            </div>
-            <h2 className='mt-5 text-2xl font-semibold'>Create a new project</h2>
-            <p className='text-sm mt-2'>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est rerum mollitia praesentium expedita fugiat nostrum aut soluta voluptatum tempore molestiae.
-            </p>
-        </div>
-        <div className='flex-shrink-0 h-[350px] w-[350px] p-5 bg-blue-400 rounded-xl'>
-            <div className='flex justify-between items-center'>
-                <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>High</h3>
-                <h4 className='text-sm'>20 feb 2026</h4>
-            </div>
-            <h2 className='mt-5 text-2xl font-semibold'>Create a new project</h2>
-            <p className='text-sm mt-2'>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est rerum mollitia praesentium expedita fugiat nostrum aut soluta voluptatum tempore molestiae.
-            </p>
-        </div>
-        <div className='flex-shrink-0 h-[350px] w-[350px] p-5 bg-yellow-400 rounded-xl'>
-            <div className='flex justify-between items-center'>
-                <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>High</h3>
-                <h4 className='text-sm'>20 feb 2026</h4>
-            </div>
-            <h2 className='mt-5 text-2xl font-semibold'>Create a new project</h2>
-            <p className='text-sm mt-2'>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est rerum mollitia praesentium expedita fugiat nostrum aut soluta voluptatum tempore molestiae.
-            </p>
-        </div>
+        {data && data.tasks && data.tasks.map((elem , idx)=>{
+
+        if(elem.active){
+         return <AcceptedTask  key={idx} data={elem} employeeId={data.id}/>
+           }
+        if(elem.newTask){
+          return <NewTask key={idx} data={elem} employeeId={data.id} />
+           }
+        if(elem.completedTask){
+          return <CompletedTask  key={idx} data={elem} />
+           }
+        if(elem.failedTask){
+          return <FailedTask  key={idx} data={elem} />
+           }
+            
+        })}
+        
 
 
     </div>
